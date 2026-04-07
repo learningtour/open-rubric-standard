@@ -1,0 +1,200 @@
+{
+  "$schema": "https://open-rubric-standard.org/v1/schema.json",
+  "ors_version": "1.0",
+  "rubric": {
+    "id": "ors:rubric:human-ai-collaboration-v1",
+    "name": "Human-AI Collaboration Quality",
+    "description": "Rubric for assessing the quality of human-AI collaboration — evaluates not just the output, but how effectively the human and AI work together.",
+    "version": "1.0",
+    "created": "2026-04-06T10:00:00Z",
+    "modified": "2026-04-06T10:00:00Z",
+    "author": { "name": "Serge de Beer", "org": "LearningTour" },
+    "domain": "agentic-production",
+    "subject_type": "human-ai-collaboration",
+    "subject_types_supported": ["human-ai-collaboration"],
+    "tags": ["collaboration", "agentic", "human-ai", "process-quality"],
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "scoring": {
+      "method": "weighted_average",
+      "scale": { "min": 1, "max": 5 },
+      "passing_score": 3.5,
+      "aggregation": "per_criterion"
+    },
+    "criteria": [
+      {
+        "id": "crit-001",
+        "name": "Task Delegation",
+        "description": "How effectively does the human delegate tasks to AI — clear instructions, appropriate scope, right level of autonomy?",
+        "weight": 0.20,
+        "category": "process",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Ineffective",
+            "description": "Vague or no delegation — human does everything or dumps everything on AI",
+            "indicators": ["No clear instructions", "All-or-nothing delegation", "No task breakdown"],
+            "ai_instruction": "Delegation is absent or dysfunctional — no clear task assignment or inappropriate scope."
+          },
+          {
+            "value": 3,
+            "label": "Effective",
+            "description": "Clear task delegation with appropriate scope and instructions",
+            "indicators": ["Clear prompts", "Appropriate task size", "Context provided"],
+            "ai_instruction": "Delegation is functional — tasks are clearly defined with appropriate scope and context."
+          },
+          {
+            "value": 5,
+            "label": "Masterful",
+            "description": "Strategic delegation that maximizes both human and AI strengths",
+            "indicators": ["Plays to AI strengths", "Human focuses on judgment", "Dynamic adjustment"],
+            "ai_instruction": "Delegation is strategic — tasks are allocated to maximize the unique strengths of both human and AI."
+          }
+        ]
+      },
+      {
+        "id": "crit-002",
+        "name": "Iterative Refinement",
+        "description": "Quality of the feedback loop — does the team improve through iteration?",
+        "weight": 0.25,
+        "category": "process",
+        "levels": [
+          {
+            "value": 1,
+            "label": "No Iteration",
+            "description": "One-shot approach — takes first output without refinement",
+            "indicators": ["No feedback given", "First output accepted", "No revision cycle"],
+            "ai_instruction": "No iteration present — first output is accepted without any refinement cycle."
+          },
+          {
+            "value": 3,
+            "label": "Structured Iteration",
+            "description": "Multiple iterations with specific feedback driving improvement",
+            "indicators": ["Specific feedback", "Measurable improvement", "2-3 iterations"],
+            "ai_instruction": "Clear iteration cycle — specific feedback leads to measurable improvement across 2-3 rounds."
+          },
+          {
+            "value": 5,
+            "label": "Convergent Mastery",
+            "description": "Efficient iteration that rapidly converges on high-quality output",
+            "indicators": ["Rapid convergence", "Diminishing returns recognized", "Quality ceiling reached"],
+            "ai_instruction": "Iteration is highly efficient — rapid convergence with diminishing returns recognized and acted upon."
+          }
+        ]
+      },
+      {
+        "id": "crit-003",
+        "name": "Critical Evaluation",
+        "description": "How critically does the human evaluate AI output — catching errors, hallucinations, and quality issues?",
+        "weight": 0.25,
+        "category": "quality",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Uncritical",
+            "description": "Blindly accepts AI output without review",
+            "indicators": ["No review step", "Errors passed through", "Hallucinations undetected"],
+            "ai_instruction": "No critical review — AI output is accepted without scrutiny, errors and hallucinations pass through."
+          },
+          {
+            "value": 3,
+            "label": "Thorough",
+            "description": "Systematic review that catches most issues and requests corrections",
+            "indicators": ["Review checklist used", "Errors caught", "Corrections requested"],
+            "ai_instruction": "Systematic review — most errors and quality issues are caught and corrections are requested."
+          },
+          {
+            "value": 5,
+            "label": "Expert Oversight",
+            "description": "Deep domain expertise applied to verify, enhance, and contextualize AI output",
+            "indicators": ["Domain expertise applied", "Nuanced corrections", "Value added beyond AI"],
+            "ai_instruction": "Expert review — deep domain knowledge catches subtle issues and adds value beyond what AI alone produces."
+          }
+        ]
+      },
+      {
+        "id": "crit-004",
+        "name": "Output Quality",
+        "description": "Quality of the final collaborative output compared to human-only or AI-only alternatives",
+        "weight": 0.20,
+        "category": "outcome",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Below Baseline",
+            "description": "Collaborative output is worse than what either party could achieve alone",
+            "indicators": ["Incoherent mix", "Lost in translation", "Worse than baseline"],
+            "ai_instruction": "Output quality is below what either human or AI alone would produce — collaboration degraded the result."
+          },
+          {
+            "value": 3,
+            "label": "Synergistic",
+            "description": "Output is clearly better than what either party could achieve alone",
+            "indicators": ["Combined strengths visible", "Consistent quality", "Efficient production"],
+            "ai_instruction": "Output demonstrates synergy — clearly better than either human-only or AI-only alternatives."
+          },
+          {
+            "value": 5,
+            "label": "Transformative",
+            "description": "Output achieves a level of quality that neither party could approach independently",
+            "indicators": ["Novel insights", "Exceptional quality", "New possibilities unlocked"],
+            "ai_instruction": "Output is transformative — achieves a quality level impossible for either human or AI working alone."
+          }
+        ]
+      },
+      {
+        "id": "crit-005",
+        "name": "Process Awareness",
+        "description": "Does the human demonstrate meta-awareness of the collaboration process and adapt their approach?",
+        "weight": 0.10,
+        "category": "metacognition",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Unaware",
+            "description": "No awareness of collaboration dynamics or process quality",
+            "indicators": ["No process reflection", "Repeated mistakes", "No adaptation"],
+            "ai_instruction": "No meta-awareness — same approach repeated regardless of outcomes, no process reflection."
+          },
+          {
+            "value": 3,
+            "label": "Reflective",
+            "description": "Actively reflects on what works and adjusts the collaboration approach",
+            "indicators": ["Process adjustments", "Learning from iterations", "Strategy changes"],
+            "ai_instruction": "Active reflection — adjusts collaboration approach based on what works and what doesn't."
+          },
+          {
+            "value": 5,
+            "label": "Strategic",
+            "description": "Develops and refines a personal collaboration methodology",
+            "indicators": ["Personal methodology", "Documented learnings", "Transferable insights"],
+            "ai_instruction": "Strategic meta-cognition — develops transferable methodology for human-AI collaboration."
+          }
+        ]
+      }
+    ],
+    "evaluation_config": {
+      "evaluator_type": "hybrid",
+      "evaluator_types_supported": ["human", "ai", "hybrid"],
+      "model_hint": "multimodal",
+      "judge_prompt_template": "You are evaluating a human-AI collaboration process. Assess the collaboration on '{criterion_name}': {criterion_description}. You have access to both the final output and the interaction history. Use these levels: {levels}. Provide a score, justification, and observed indicators.",
+      "require_justification": true,
+      "confidence_threshold": 0.65,
+      "human_review_trigger": "always",
+      "bias_mitigation": {
+        "position_shuffling": true,
+        "multi_judge": true,
+        "judge_count": 3,
+        "aggregation_method": "median"
+      }
+    },
+    "iteration_config": {
+      "max_iterations": 5,
+      "convergence_threshold": 0.1,
+      "feedback_format": "structured",
+      "improvement_strategy": "lowest_score_first"
+    },
+    "extends": null,
+    "composable_refs": []
+  }
+}

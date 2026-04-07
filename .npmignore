@@ -1,0 +1,13 @@
+src/
+tests/
+demo/
+bridge/
+tools/
+_Documentatie/
+.github/
+tsconfig.json
+vitest.config.ts
+CLAUDE.md
+*.test.ts
+*.test.js
+.gitignore

@@ -1,0 +1,196 @@
+{
+  "$schema": "https://open-rubric-standard.org/v1/schema.json",
+  "ors_version": "1.0",
+  "rubric": {
+    "id": "ors:rubric:education-interview-v1",
+    "name": "Interview Skills Assessment",
+    "description": "Rubric voor het beoordelen van interviewvaardigheden in een educatieve context — toepasbaar op studenten, AI-assistenten en mens-AI teams.",
+    "version": "1.0",
+    "created": "2026-04-06T10:00:00Z",
+    "modified": "2026-04-06T10:00:00Z",
+    "author": { "name": "Serge de Beer", "org": "LearningTour" },
+    "domain": "education",
+    "subject_type": "any",
+    "subject_types_supported": ["human", "ai", "human-ai-collaboration"],
+    "tags": ["education", "interview", "assessment", "communication"],
+    "language": "nl",
+    "license": "CC-BY-4.0",
+    "scoring": {
+      "method": "weighted_average",
+      "scale": { "min": 1, "max": 4 },
+      "passing_score": 2.5,
+      "aggregation": "per_criterion"
+    },
+    "criteria": [
+      {
+        "id": "crit-001",
+        "name": "Voorbereiding & Research",
+        "description": "Mate waarin de interviewer zich heeft voorbereid op het onderwerp en de geïnterviewde",
+        "weight": 0.20,
+        "category": "preparation",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Onvoldoende",
+            "description": "Geen zichtbare voorbereiding, generieke vragen",
+            "indicators": ["Geen kennis van onderwerp", "Alleen standaardvragen"],
+            "ai_instruction": "Interview toont geen voorbereiding — vragen zijn generiek en tonen geen kennis van het onderwerp."
+          },
+          {
+            "value": 2,
+            "label": "Voldoende",
+            "description": "Basiskennis aanwezig, enige voorbereiding zichtbaar",
+            "indicators": ["Kent basisfeiten", "Voorbereide vragenlijst"],
+            "ai_instruction": "Interview toont basisvoorbereiding — enkele onderwerp-specifieke vragen aanwezig."
+          },
+          {
+            "value": 3,
+            "label": "Goed",
+            "description": "Gedegen voorbereiding, specifieke en relevante vragen",
+            "indicators": ["Diepgaande kennis", "Afgestemde vragen", "Context begrepen"],
+            "ai_instruction": "Interview toont gedegen voorbereiding — vragen zijn specifiek en tonen diepgaand begrip."
+          },
+          {
+            "value": 4,
+            "label": "Uitstekend",
+            "description": "Uitzonderlijke voorbereiding die leidt tot verrassende inzichten",
+            "indicators": ["Unieke invalshoeken", "Onverwachte verbanden", "Expertkennis"],
+            "ai_instruction": "Interview toont uitzonderlijke voorbereiding — unieke invalshoeken ontsluiten nieuwe inzichten."
+          }
+        ]
+      },
+      {
+        "id": "crit-002",
+        "name": "Vraagtechniek",
+        "description": "Kwaliteit en variatie van vraagstelling — open vragen, doorvragen, structuur",
+        "weight": 0.30,
+        "category": "technique",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Onvoldoende",
+            "description": "Alleen gesloten vragen, geen doorvragen",
+            "indicators": ["Ja/nee vragen", "Geen follow-up", "Sturende vragen"],
+            "ai_instruction": "Vraagtechniek is gebrekkig — overwegend gesloten of sturende vragen zonder doorvragen."
+          },
+          {
+            "value": 2,
+            "label": "Voldoende",
+            "description": "Mix van open en gesloten vragen, beperkt doorvragen",
+            "indicators": ["Enkele open vragen", "Incidenteel doorvragen"],
+            "ai_instruction": "Vraagtechniek is basaal — enkele open vragen aanwezig maar doorvragen is beperkt."
+          },
+          {
+            "value": 3,
+            "label": "Goed",
+            "description": "Overwegend open vragen, effectief doorvragen, goede structuur",
+            "indicators": ["Open vragen domineren", "Doorvragen op kernpunten", "Logische opbouw"],
+            "ai_instruction": "Vraagtechniek is sterk — open vragen, effectief doorvragen, logische structuur."
+          },
+          {
+            "value": 4,
+            "label": "Uitstekend",
+            "description": "Meesterlijke vraagtechniek die diepte en onverwachte antwoorden ontlokt",
+            "indicators": ["Socratische methode", "Creatieve doorvragen", "Reflectieve vragen"],
+            "ai_instruction": "Vraagtechniek is meesterlijk — ontlokt diepgaande reflecties en onverwachte inzichten."
+          }
+        ]
+      },
+      {
+        "id": "crit-003",
+        "name": "Luistervaardigheid",
+        "description": "Mate van actief luisteren, empathie en responsiviteit",
+        "weight": 0.25,
+        "category": "interpersonal",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Onvoldoende",
+            "description": "Luistert niet, onderbreekt, volgt script rigide",
+            "indicators": ["Frequente onderbrekingen", "Negeert antwoorden", "Geen aanpassing"],
+            "ai_instruction": "Geen actief luisteren — antwoorden worden genegeerd, script wordt rigide gevolgd."
+          },
+          {
+            "value": 2,
+            "label": "Voldoende",
+            "description": "Luistert grotendeels, soms onderbrekingen",
+            "indicators": ["Laat uitpraten", "Enige responsiviteit"],
+            "ai_instruction": "Basaal luisteren — laat grotendeels uitpraten maar mist kansen om door te vragen."
+          },
+          {
+            "value": 3,
+            "label": "Goed",
+            "description": "Actief luisteren, past vragen aan op antwoorden",
+            "indicators": ["Verwijst naar eerdere antwoorden", "Empathische reacties", "Flexibel"],
+            "ai_instruction": "Actief luisteren — vragen worden aangepast op basis van antwoorden, empathie zichtbaar."
+          },
+          {
+            "value": 4,
+            "label": "Uitstekend",
+            "description": "Diep empathisch luisteren dat vertrouwen en openheid creëert",
+            "indicators": ["Diepe empathie", "Non-verbale afstemming", "Vertrouwen opgebouwd"],
+            "ai_instruction": "Uitzonderlijk luisteren — creëert veiligheid en vertrouwen, waardoor diepere inzichten ontstaan."
+          }
+        ],
+        "subject_type_notes": {
+          "ai": "Bij AI-subjects: beoordeel hoe de AI context uit eerdere antwoorden meeneemt en de conversatie bijstuurt.",
+          "human-ai-collaboration": "Beoordeel hoe effectief de mens AI-suggesties voor follow-up vragen integreert."
+        }
+      },
+      {
+        "id": "crit-004",
+        "name": "Structuur & Opbouw",
+        "description": "Logische opbouw van het interview: opening, kern, afsluiting",
+        "weight": 0.25,
+        "category": "structure",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Onvoldoende",
+            "description": "Geen structuur, rommelig verloop",
+            "indicators": ["Geen introductie", "Willekeurige volgorde", "Abrupt einde"],
+            "ai_instruction": "Interview heeft geen structuur — willekeurig verloop zonder opening of afsluiting."
+          },
+          {
+            "value": 2,
+            "label": "Voldoende",
+            "description": "Basisstructuur aanwezig maar niet optimaal",
+            "indicators": ["Korte introductie", "Herkenbare kern", "Enige afsluiting"],
+            "ai_instruction": "Basisstructuur aanwezig — opening, kern en afsluiting zijn herkenbaar maar niet verfijnd."
+          },
+          {
+            "value": 3,
+            "label": "Goed",
+            "description": "Duidelijke drieluik-structuur met goede overgangen",
+            "indicators": ["Sterke opening", "Thematische kern", "Reflectieve afsluiting"],
+            "ai_instruction": "Goede structuur — helder drieluik met logische overgangen en thematische samenhang."
+          },
+          {
+            "value": 4,
+            "label": "Uitstekend",
+            "description": "Meesterlijke opbouw die spanning en betrokkenheid opbouwt",
+            "indicators": ["Dramaturgische opbouw", "Climax-moment", "Memorabele afsluiting"],
+            "ai_instruction": "Meesterlijke structuur — dramaturgische opbouw creëert betrokkenheid en memorabele afsluiting."
+          }
+        ]
+      }
+    ],
+    "evaluation_config": {
+      "evaluator_type": "any",
+      "evaluator_types_supported": ["human", "ai", "hybrid"],
+      "model_hint": "multimodal",
+      "judge_prompt_template": "Je bent een ervaren docent communicatie. Beoordeel het volgende interview op '{criterion_name}': {criterion_description}. Gebruik deze niveaus: {levels}. Geef een score, onderbouwing en geobserveerde indicatoren.",
+      "require_justification": true,
+      "confidence_threshold": 0.7,
+      "human_review_trigger": "score_below_passing"
+    },
+    "iteration_config": {
+      "max_iterations": 3,
+      "convergence_threshold": 0.15,
+      "feedback_format": "structured",
+      "improvement_strategy": "lowest_score_first"
+    },
+    "extends": null,
+    "composable_refs": []
+  }
+}

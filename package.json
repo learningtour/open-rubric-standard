@@ -1,0 +1,59 @@
+{
+  "name": "@learningtour/ors",
+  "version": "1.0.0",
+  "description": "Open Rubric Standard (ORS) — a universal JSON-based rubric format that makes quality measurable",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ors": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "rubric",
+    "assessment",
+    "evaluation",
+    "json-schema",
+    "ai-judge",
+    "llm-evaluation",
+    "education",
+    "quality-assessment",
+    "open-standard"
+  ],
+  "author": {
+    "name": "Serge de Beer",
+    "url": "https://learningtour.nl"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/learningtour/open-rubric-standard.git"
+  },
+  "files": [
+    "dist/",
+    "schema/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ajv": "^8.18.0",
+    "ajv-formats": "^3.0.1",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "inquirer": "^13.4.0",
+    "typescript": "^6.0.2"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.9",
+    "@types/node": "^25.5.2",
+    "vitest": "^4.1.2"
+  }
+}

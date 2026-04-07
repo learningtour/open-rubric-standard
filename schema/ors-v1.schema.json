@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-rubric-standard.org/v1/schema.json",
+  "title": "Open Rubric Standard (ORS) v1.0",
+  "description": "A universal JSON-based rubric format that makes quality measurable — for human, AI, and human-AI collaboration assessment.",
+  "type": "object",
+  "required": ["ors_version", "rubric"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Reference to the ORS JSON Schema"
+    },
+    "ors_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "ORS specification version"
+    },
+    "rubric": {
+      "$ref": "#/$defs/Rubric"
+    }
+  },
+  "$defs": {
+    "Rubric": {
+      "type": "object",
+      "required": ["id", "name", "description", "version", "created", "modified", "author", "domain", "subject_type", "scoring", "criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ors:rubric:[a-zA-Z0-9_-]+$",
+          "description": "Unique rubric identifier in URN format ors:rubric:<id>"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Human-readable rubric name"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Purpose and scope of the rubric"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+          "description": "Semantic version of this rubric"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 creation timestamp"
+        },
+        "modified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 last modification timestamp"
+        },
+        "author": {
+          "$ref": "#/$defs/Author"
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain or field this rubric applies to (e.g., media-production, education, software)"
+        },
+        "subject_type": {
+          "$ref": "#/$defs/SubjectType",
+          "description": "Primary subject type this rubric assesses"
+        },
+        "subject_types_supported": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubjectType"
+          },
+          "uniqueItems": true,
+          "description": "All subject types this rubric supports"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Freeform tags for discovery and categorization"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+          "description": "BCP 47 language tag (e.g., nl, en-US)"
+        },
+        "license": {
+          "type": "string",
+          "description": "SPDX license identifier"
+        },
+        "scoring": {
+          "$ref": "#/$defs/Scoring"
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "description": "Assessment criteria — no limit on number"
+        },
+        "evaluation_config": {
+          "$ref": "#/$defs/EvaluationConfig"
+        },
+        "iteration_config": {
+          "$ref": "#/$defs/IterationConfig"
+        },
+        "extends": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ],
+          "description": "ID of parent rubric this one extends"
+        },
+        "composable_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComposableRef"
+          },
+          "description": "References to other rubrics to compose with"
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Arbitrary key-value metadata for extensibility"
+        }
+      }
+    },
+    "Author": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "org": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "SubjectType": {
+      "type": "string",
+      "enum": ["human", "ai", "human-ai-collaboration", "any"]
+    },
+    "Scoring": {
+      "type": "object",
+      "required": ["method", "scale"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["weighted_average", "min_threshold", "max_deficit", "custom"],
+          "description": "Scoring aggregation method"
+        },
+        "scale": {
+          "$ref": "#/$defs/Scale"
+        },
+        "passing_score": {
+          "type": "number",
+          "description": "Minimum score to pass"
+        },
+        "aggregation": {
+          "type": "string",
+          "enum": ["per_criterion", "holistic"],
+          "description": "Whether scoring is per-criterion or holistic"
+        },
+        "custom_formula": {
+          "type": "string",
+          "description": "Custom scoring formula (when method is 'custom')"
+        }
+      }
+    },
+    "Scale": {
+      "type": "object",
+      "required": ["min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number",
+          "description": "Minimum scale value"
+        },
+        "max": {
+          "type": "number",
+          "description": "Maximum scale value"
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Scale step size (e.g., 0.5 for half-point increments)"
+        }
+      }
+    },
+    "Criterion": {
+      "type": "object",
+      "required": ["id", "name", "description", "weight", "levels"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique criterion identifier within this rubric"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What this criterion assesses"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Relative weight (0–1). All weights should sum to 1.0"
+        },
+        "category": {
+          "type": "string",
+          "description": "Optional grouping category"
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/Level"
+          },
+          "description": "Performance levels — minimum 2, no maximum"
+        },
+        "subject_type_notes": {
+          "type": "object",
+          "properties": {
+            "human": { "type": "string" },
+            "ai": { "type": "string" },
+            "human-ai-collaboration": { "type": "string" }
+          },
+          "additionalProperties": false,
+          "description": "Subject-type-specific guidance for this criterion"
+        }
+      }
+    },
+    "Level": {
+      "type": "object",
+      "required": ["value", "label", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "description": "Numeric score value for this level"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable level name (e.g., Novice, Expert)"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What performance at this level looks like"
+        },
+        "indicators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Observable evidence for this level"
+        },
+        "ai_instruction": {
+          "type": "string",
+          "description": "Machine-actionable instruction for AI evaluators"
+        }
+      }
+    },
+    "EvaluationConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evaluator_type": {
+          "type": "string",
+          "enum": ["human", "ai", "hybrid", "any"],
+          "description": "Primary evaluator type"
+        },
+        "evaluator_types_supported": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["human", "ai", "hybrid"]
+          },
+          "uniqueItems": true
+        },
+        "model_hint": {
+          "type": "string",
+          "description": "Hint about required model capabilities (e.g., multimodal, code)"
+        },
+        "judge_prompt_template": {
+          "type": "string",
+          "description": "Template for generating judge prompts. Use {criterion_name}, {criterion_description}, {levels} as placeholders."
+        },
+        "require_justification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether evaluators must provide justification for scores"
+        },
+        "confidence_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum confidence score for AI evaluations"
+        },
+        "human_review_trigger": {
+          "type": "string",
+          "enum": ["always", "score_below_passing", "low_confidence", "never"],
+          "description": "When to trigger human review of AI evaluations"
+        },
+        "bias_mitigation": {
+          "$ref": "#/$defs/BiasMitigation"
+        }
+      }
+    },
+    "BiasMitigation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position_shuffling": {
+          "type": "boolean",
+          "description": "Shuffle level order in prompts to mitigate position bias"
+        },
+        "multi_judge": {
+          "type": "boolean",
+          "description": "Use multiple judges and aggregate"
+        },
+        "judge_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of judges when multi_judge is true"
+        },
+        "aggregation_method": {
+          "type": "string",
+          "enum": ["majority_vote", "mean", "median"],
+          "description": "How to aggregate multi-judge scores"
+        }
+      }
+    },
+    "IterationConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of evaluate-refine iterations"
+        },
+        "convergence_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Score improvement below this threshold signals convergence"
+        },
+        "feedback_format": {
+          "type": "string",
+          "enum": ["structured", "freeform", "both"],
+          "description": "Format of feedback between iterations"
+        },
+        "improvement_strategy": {
+          "type": "string",
+          "enum": ["lowest_score_first", "highest_weight_first", "all_parallel", "custom"],
+          "description": "Strategy for prioritizing improvements"
+        }
+      }
+    },
+    "ComposableRef": {
+      "type": "object",
+      "required": ["rubric_id"],
+      "additionalProperties": false,
+      "properties": {
+        "rubric_id": {
+          "type": "string",
+          "description": "ID of the referenced rubric"
+        },
+        "criteria_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Specific criteria to include (all if omitted)"
+        },
+        "weight_override": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Override weight for the composed rubric's criteria"
+        }
+      }
+    }
+  }
+}

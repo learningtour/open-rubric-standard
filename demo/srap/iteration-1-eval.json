@@ -1,0 +1,67 @@
+{
+  "ors_version": "1.0",
+  "evaluation": {
+    "id": "ors:eval:srap-demo-iter1",
+    "rubric_id": "ors:rubric:writing-quality-demo",
+    "rubric_version": "1.0",
+    "subject": {
+      "type": "ai",
+      "name": "Blog Post Generator v1",
+      "artifact_uri": "file:///demo/srap/artifacts/draft-1.md"
+    },
+    "evaluator": {
+      "type": "ai",
+      "model": "claude-sonnet-4-20250514",
+      "confidence": 0.82
+    },
+    "timestamp": "2026-04-06T14:00:00Z",
+    "iteration": 1,
+    "previous_evaluation_id": null,
+    "scores": [
+      {
+        "criterion_id": "clarity",
+        "score": 2.5,
+        "level_label": "Adequate",
+        "justification": "The draft has a basic intro-body-conclusion structure but paragraphs lack clear topic sentences and transitions between sections are abrupt.",
+        "indicators_observed": ["Has intro/body/conclusion"],
+        "confidence": 0.85
+      },
+      {
+        "criterion_id": "depth",
+        "score": 2.0,
+        "level_label": "Superficial",
+        "justification": "Content stays at surface level with generic statements. No supporting evidence or examples are provided. Main claims are unsupported.",
+        "indicators_observed": ["Only states obvious facts"],
+        "confidence": 0.80
+      },
+      {
+        "criterion_id": "style",
+        "score": 2.5,
+        "level_label": "Flat",
+        "justification": "Writing is monotone with repetitive sentence structures. Vocabulary is appropriate but there is no distinctive voice or variety.",
+        "indicators_observed": ["Repetitive sentence structure", "Appropriate vocabulary"],
+        "confidence": 0.78
+      }
+    ],
+    "total_score": 2.325,
+    "passed": false,
+    "summary": "Initial draft needs significant improvement. Structure is basic but disjointed, content lacks depth, and style is flat.",
+    "feedback": {
+      "strengths": [
+        "Basic structure is present",
+        "Topic is relevant and appropriate vocabulary is used"
+      ],
+      "improvements": [
+        "Add concrete examples and evidence to support claims",
+        "Improve transitions between paragraphs",
+        "Develop a more engaging writing voice"
+      ],
+      "priority_criteria": ["depth", "clarity"],
+      "actionable_instructions": [
+        "Add at least one specific example or data point per main argument",
+        "Write explicit transition sentences at the start of each paragraph",
+        "Vary sentence length — alternate short punchy sentences with longer complex ones"
+      ]
+    }
+  }
+}

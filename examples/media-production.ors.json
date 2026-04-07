@@ -1,0 +1,178 @@
+{
+  "$schema": "https://open-rubric-standard.org/v1/schema.json",
+  "ors_version": "1.0",
+  "rubric": {
+    "id": "ors:rubric:media-production-documentary-v1",
+    "name": "Interviewdocumentaire Productiekwaliteit",
+    "description": "Beoordelingsrubric voor AI-gegenereerde interviewdocumentaires — beoordeelt camera, audio, montage en narratief.",
+    "version": "1.0",
+    "created": "2026-04-06T10:00:00Z",
+    "modified": "2026-04-06T10:00:00Z",
+    "author": { "name": "Serge de Beer", "org": "LearningTour" },
+    "domain": "media-production",
+    "subject_type": "any",
+    "subject_types_supported": ["human", "ai", "human-ai-collaboration"],
+    "tags": ["video", "interview", "documentary", "agentic-production"],
+    "language": "nl",
+    "license": "CC-BY-4.0",
+    "scoring": {
+      "method": "weighted_average",
+      "scale": { "min": 1, "max": 5 },
+      "passing_score": 3.5,
+      "aggregation": "per_criterion"
+    },
+    "criteria": [
+      {
+        "id": "crit-001",
+        "name": "Camera & Compositie",
+        "description": "Kwaliteit van cameravoering, kadrering en visuele compositie",
+        "weight": 0.25,
+        "category": "technical",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Novice",
+            "description": "Willekeurige kadrering, geen oog voor compositie",
+            "indicators": ["Onderwerp niet in beeld", "Horizon scheef", "Geen bewuste kaders"],
+            "ai_instruction": "Output toont geen bewuste compositiekeuzes. Beeld is willekeurig gekadreerd."
+          },
+          {
+            "value": 2,
+            "label": "Beginner",
+            "description": "Basiskadrering aanwezig maar inconsistent",
+            "indicators": ["Onderwerp in beeld maar niet optimaal", "Onrustig beeld"],
+            "ai_instruction": "Output toont minimale compositie-awareness. Kadrering is functioneel maar niet doordacht."
+          },
+          {
+            "value": 3,
+            "label": "Proficient",
+            "description": "Bewuste kadrering met rule-of-thirds, stabiel beeld",
+            "indicators": ["Rule of thirds toegepast", "Stabiel beeld", "Consistente kadrering"],
+            "ai_instruction": "Output past basisprincipes van compositie correct toe. Beeld is stabiel en functioneel."
+          },
+          {
+            "value": 4,
+            "label": "Advanced",
+            "description": "Sterke compositie met variatie in kaders en hoeken",
+            "indicators": ["Variatie in shot-types", "Bewuste diepte", "Goede uitsnedes"],
+            "ai_instruction": "Output toont gevorderde compositiekeuzes met variatie en intentie."
+          },
+          {
+            "value": 5,
+            "label": "Expert",
+            "description": "Cinematografische compositie, creatief camerawerk",
+            "indicators": ["Dynamische kadrering", "Dieptewerking", "Visuele storytelling"],
+            "ai_instruction": "Output toont geavanceerde cinematografische keuzes die het verhaal versterken."
+          }
+        ]
+      },
+      {
+        "id": "crit-002",
+        "name": "Audio & Geluid",
+        "description": "Kwaliteit van audiocaptatie, mix en geluidsontwerp",
+        "weight": 0.25,
+        "category": "technical",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Novice",
+            "description": "Onverstaanbaar, veel ruis, geen mix",
+            "indicators": ["Spraak niet verstaanbaar", "Overmatige ruis", "Geen audio-nabewerking"],
+            "ai_instruction": "Audio is onbruikbaar — spraak niet verstaanbaar, overwegend ruis."
+          },
+          {
+            "value": 3,
+            "label": "Proficient",
+            "description": "Heldere spraak, acceptabele mix, minimale ruis",
+            "indicators": ["Spraak duidelijk verstaanbaar", "Ruis onder controle", "Basismix aanwezig"],
+            "ai_instruction": "Audio is functioneel — spraak helder, ruis acceptabel, basismix aanwezig."
+          },
+          {
+            "value": 5,
+            "label": "Expert",
+            "description": "Professionele audiokwaliteit met doordacht geluidsontwerp",
+            "indicators": ["Studioniveau geluid", "Geluidsontwerp aanwezig", "Professionele mix"],
+            "ai_instruction": "Audio is professioneel — studiokwaliteit met bewust geluidsontwerp en balans."
+          }
+        ]
+      },
+      {
+        "id": "crit-003",
+        "name": "Montage & Ritme",
+        "description": "Kwaliteit van montage, pacing en visueel ritme",
+        "weight": 0.25,
+        "category": "editorial",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Novice",
+            "description": "Rommelige montage, geen logische opbouw",
+            "indicators": ["Jump cuts", "Geen structuur", "Willekeurige volgorde"],
+            "ai_instruction": "Montage is chaotisch — geen logische opbouw, storende cuts."
+          },
+          {
+            "value": 3,
+            "label": "Proficient",
+            "description": "Logische structuur, vloeiende overgangen",
+            "indicators": ["Logische scènevolgorde", "Vloeiende transities", "Adequaat tempo"],
+            "ai_instruction": "Montage is functioneel — logische opbouw met acceptabel ritme."
+          },
+          {
+            "value": 5,
+            "label": "Expert",
+            "description": "Meesterlijke montage die het verhaal stuurt",
+            "indicators": ["Dynamisch ritme", "Emotionele opbouw", "Montage als storytelling-tool"],
+            "ai_instruction": "Montage is meesterlijk — ritme en structuur versterken het verhaal actief."
+          }
+        ]
+      },
+      {
+        "id": "crit-004",
+        "name": "Narratief & Inhoud",
+        "description": "Kwaliteit van het verhaal, de inhoudelijke diepgang en journalistieke waarde",
+        "weight": 0.25,
+        "category": "content",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Novice",
+            "description": "Geen helder verhaal, oppervlakkige inhoud",
+            "indicators": ["Geen rode draad", "Oppervlakkige vragen", "Geen context"],
+            "ai_instruction": "Inhoud heeft geen rode draad — oppervlakkig zonder diepgang."
+          },
+          {
+            "value": 3,
+            "label": "Proficient",
+            "description": "Helder verhaal met relevante inhoud en context",
+            "indicators": ["Duidelijke rode draad", "Relevante vragen", "Context aanwezig"],
+            "ai_instruction": "Inhoud heeft een duidelijk narratief met adequate context en relevante vragen."
+          },
+          {
+            "value": 5,
+            "label": "Expert",
+            "description": "Krachtig narratief dat informeert, raakt en inzicht biedt",
+            "indicators": ["Meeslepend verhaal", "Diepgaande inzichten", "Emotionele resonantie"],
+            "ai_instruction": "Inhoud is meeslepend — diep, inzichtelijk en emotioneel resonerend."
+          }
+        ]
+      }
+    ],
+    "evaluation_config": {
+      "evaluator_type": "any",
+      "evaluator_types_supported": ["human", "ai", "hybrid"],
+      "model_hint": "multimodal",
+      "judge_prompt_template": "Je bent een ervaren mediabeoordelaar. Beoordeel de volgende documentaire op het criterium '{criterion_name}': {criterion_description}. Gebruik de volgende niveaus: {levels}. Geef een score, onderbouwing en geobserveerde indicatoren.",
+      "require_justification": true,
+      "confidence_threshold": 0.7,
+      "human_review_trigger": "score_below_passing"
+    },
+    "iteration_config": {
+      "max_iterations": 5,
+      "convergence_threshold": 0.1,
+      "feedback_format": "structured",
+      "improvement_strategy": "lowest_score_first"
+    },
+    "extends": null,
+    "composable_refs": []
+  }
+}

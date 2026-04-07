@@ -1,0 +1,164 @@
+{
+  "$schema": "https://open-rubric-standard.org/v1/schema.json",
+  "ors_version": "1.0",
+  "rubric": {
+    "id": "ors:rubric:software-quality-v1",
+    "name": "Software Code Quality",
+    "description": "Rubric for assessing code quality — applicable to human-written, AI-generated, or collaboratively produced code.",
+    "version": "1.0",
+    "created": "2026-04-06T10:00:00Z",
+    "modified": "2026-04-06T10:00:00Z",
+    "author": { "name": "Serge de Beer", "org": "LearningTour" },
+    "domain": "software-engineering",
+    "subject_type": "any",
+    "subject_types_supported": ["human", "ai", "human-ai-collaboration"],
+    "tags": ["code", "software", "quality", "review"],
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "scoring": {
+      "method": "weighted_average",
+      "scale": { "min": 1, "max": 5 },
+      "passing_score": 3.0,
+      "aggregation": "per_criterion"
+    },
+    "criteria": [
+      {
+        "id": "crit-001",
+        "name": "Correctness",
+        "description": "Does the code produce correct results and handle edge cases?",
+        "weight": 0.30,
+        "category": "functional",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Failing",
+            "description": "Code does not compile or produces incorrect results for basic inputs",
+            "indicators": ["Compilation errors", "Wrong output for basic cases", "Runtime crashes"],
+            "ai_instruction": "Code fails to compile or produces incorrect results for the primary use case."
+          },
+          {
+            "value": 3,
+            "label": "Functional",
+            "description": "Code works for standard inputs, most edge cases handled",
+            "indicators": ["Passes main test cases", "Common edge cases covered", "No crashes"],
+            "ai_instruction": "Code handles the primary use case and common edge cases correctly."
+          },
+          {
+            "value": 5,
+            "label": "Robust",
+            "description": "Comprehensive correctness with full edge case coverage and error handling",
+            "indicators": ["All test cases pass", "Edge cases documented", "Graceful error handling"],
+            "ai_instruction": "Code is fully correct with comprehensive edge case handling and robust error management."
+          }
+        ]
+      },
+      {
+        "id": "crit-002",
+        "name": "Readability",
+        "description": "Is the code easy to read, understand, and maintain?",
+        "weight": 0.25,
+        "category": "maintainability",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Opaque",
+            "description": "Unclear naming, no structure, impossible to follow",
+            "indicators": ["Single-letter variables", "No comments on complex logic", "Deep nesting"],
+            "ai_instruction": "Code is hard to follow — poor naming, no structure, unclear intent."
+          },
+          {
+            "value": 3,
+            "label": "Clear",
+            "description": "Reasonable naming, logical structure, comments where needed",
+            "indicators": ["Descriptive names", "Consistent formatting", "Logical organization"],
+            "ai_instruction": "Code is readable with clear naming conventions and logical structure."
+          },
+          {
+            "value": 5,
+            "label": "Exemplary",
+            "description": "Self-documenting code with excellent naming and clear architecture",
+            "indicators": ["Intent-revealing names", "Clean architecture", "Minimal comments needed"],
+            "ai_instruction": "Code is self-documenting — names reveal intent, architecture is clear, minimal comments needed."
+          }
+        ]
+      },
+      {
+        "id": "crit-003",
+        "name": "Performance",
+        "description": "Is the code efficient in terms of time and space complexity?",
+        "weight": 0.20,
+        "category": "technical",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Inefficient",
+            "description": "Obvious performance issues, unnecessary complexity",
+            "indicators": ["O(n²) where O(n) is possible", "Memory leaks", "Redundant operations"],
+            "ai_instruction": "Code has clear performance issues — suboptimal algorithms or unnecessary resource usage."
+          },
+          {
+            "value": 3,
+            "label": "Adequate",
+            "description": "Reasonable performance for the use case, no obvious bottlenecks",
+            "indicators": ["Appropriate algorithms", "No obvious leaks", "Acceptable latency"],
+            "ai_instruction": "Code performs adequately — no obvious bottlenecks for the intended scale."
+          },
+          {
+            "value": 5,
+            "label": "Optimized",
+            "description": "Highly efficient with optimal algorithm choices and resource management",
+            "indicators": ["Optimal time complexity", "Efficient memory usage", "Profiling-informed"],
+            "ai_instruction": "Code is highly optimized — best-fit algorithms, efficient resource usage, performance-aware design."
+          }
+        ]
+      },
+      {
+        "id": "crit-004",
+        "name": "Security",
+        "description": "Does the code follow security best practices and avoid common vulnerabilities?",
+        "weight": 0.25,
+        "category": "security",
+        "levels": [
+          {
+            "value": 1,
+            "label": "Vulnerable",
+            "description": "Contains known vulnerabilities (injection, XSS, etc.)",
+            "indicators": ["SQL injection possible", "Unsanitized input", "Secrets in code"],
+            "ai_instruction": "Code contains exploitable vulnerabilities — unsanitized input, injection vectors, or exposed secrets."
+          },
+          {
+            "value": 3,
+            "label": "Secure",
+            "description": "Follows standard security practices, no obvious vulnerabilities",
+            "indicators": ["Input validation", "Parameterized queries", "No hardcoded secrets"],
+            "ai_instruction": "Code follows standard security practices — input validated, no obvious vulnerability vectors."
+          },
+          {
+            "value": 5,
+            "label": "Hardened",
+            "description": "Defense in depth with proactive security measures",
+            "indicators": ["OWASP top 10 addressed", "Security headers", "Least privilege"],
+            "ai_instruction": "Code demonstrates defense-in-depth — proactive security, least privilege, comprehensive threat mitigation."
+          }
+        ]
+      }
+    ],
+    "evaluation_config": {
+      "evaluator_type": "any",
+      "evaluator_types_supported": ["human", "ai", "hybrid"],
+      "model_hint": "code",
+      "judge_prompt_template": "You are a senior code reviewer. Evaluate the following code on '{criterion_name}': {criterion_description}. Use these levels: {levels}. Provide a score, justification, and observed indicators.",
+      "require_justification": true,
+      "confidence_threshold": 0.75,
+      "human_review_trigger": "score_below_passing"
+    },
+    "iteration_config": {
+      "max_iterations": 3,
+      "convergence_threshold": 0.2,
+      "feedback_format": "structured",
+      "improvement_strategy": "highest_weight_first"
+    },
+    "extends": null,
+    "composable_refs": []
+  }
+}
